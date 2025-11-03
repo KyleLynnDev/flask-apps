@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {{ bootstrap.load_css() }}
+    {{ bootstrap.load_js() }}
+    
+</head>
+<body>
+    
+    <h1>Welcome to my first flask app</h1>
+    <p>my faorite acronym is AFK - away from keyboard, which is where I prefer to be</p>
+
+        <nav>
+            <a href="{{ url_for('hello') }}">Home</a> |
+            <a href="{{ url_for('t_test') }}">My Template</a> |
+            <a href="{{ url_for('helloKyle') }}">Kyle's Page</a>
+        </nav>
+    
+        
+    <div class="text-center">
+        <img src="static\images\NAP.png" class="rounded w-50"> 
+    </div>
+
+</body>
+</html>
