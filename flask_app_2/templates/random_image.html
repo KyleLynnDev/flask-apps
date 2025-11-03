@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Image Negative</title>
+    {{ bootstrap.load_css() }}
+    {{ bootstrap.load_js() }}
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Random Image Negative</h1>
+        
+        <nav class="mb-4">
+            <a href="{{ url_for('hello') }}">Home</a> |
+            <a href="{{ url_for('t_test') }}">My Template</a> |
+            <a href="{{ url_for('helloKyle') }}">Kyle's Page</a> |
+            <a href="{{ url_for('show_data') }}">Data Page</a> |
+            <a href="{{ url_for('random_image') }}">Random Image</a>
+        </nav>
+
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Randomly Selected Image (Negative)</h3>
+                    </div>
+                    <div class="card-body text-center">
+                        <p><strong>Selected Image:</strong> {{ selected_name }} (Image #{{ selected_index + 1 }})</p>
+            
+                        
+                        <div class="mt-4">
+                            <img src="{{ negative_image }}" alt="Negative of {{ selected_name }}" class="img-fluid" style="max-width: 100%; height: auto;">
+                        </div>
+                        
+                        <div class="mt-4">
+                            <a href="{{ url_for('random_image') }}" class="btn btn-primary">Generate Another Random Negative</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

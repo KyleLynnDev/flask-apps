@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One-Pot Recipes</title>
+    {{ bootstrap.load_css() }}
+    {{ bootstrap.load_js() }}
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>One-Pot Recipes Collection</h1>
+        
+        <nav class="mb-4">
+            <a href="{{ url_for('hello') }}">Home</a> |
+            <a href="{{ url_for('t_test') }}">My Template</a> |
+            <a href="{{ url_for('helloKyle') }}">Kyle's Page</a> |
+            <a href="{{ url_for('show_data') }}">Data Page</a>
+        </nav>
+
+        <!-- Display Recipes -->
+        <section class="mb-5">
+            <h2>Delicious One-Pot Meals</h2>
+            <p class="lead">Easy recipes that require just one pot for cooking!</p>
+            
+            {% for recipe_name, recipe_details in recipes.items() %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3>{{ recipe_name }}</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text"><strong>Description:</strong> {{ recipe_details.description }}</p>
+                    <p><strong>Cooking Method:</strong> {{ recipe_details.cooking_method }}</p>
+                    
+                    <h5>Main Ingredients:</h5>
+                    <ul class="list-group mb-3">
+                        {% for ingredient in recipe_details.main_ingredients %}
+                        <li class="list-group-item">{{ ingredient }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+    </div>
+</body>
+</html>
